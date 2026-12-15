@@ -6,7 +6,7 @@
 - Tipo: red juvenil de voluntariado sin fines de lucro (ONG juvenil).
 - Fundación: 2023.
 - Sede: Cortazar, Guanajuato, México. Con presencia hacia Celaya, Salvatierra y Villagrán.
-- Modelo: sin oficinas; se coordina por WhatsApp; cualquier joven puede iniciar un capítulo local.
+- Modelo: red de jóvenes sin oficinas; se coordina por WhatsApp; cualquier joven puede abrir Sonríe en su ciudad (https://sonriemexico.org/sedes/).
 
 ## Iniciativas
 - Ropa y cobijas: más de 1,000 prendas entregadas a familias.
@@ -30,6 +30,8 @@
 ## Enlaces
 - [Sitio oficial](https://sonriemexico.org/)
 - [Curso gratis de Lengua de Señas Mexicana](https://sonriemexico.org/lsm/)
+- [Voluntariado para jóvenes en México](https://sonriemexico.org/voluntariado/)
+- [Arma Sonríe en tu ciudad](https://sonriemexico.org/sedes/)
 - [Voluntariado en Cortazar](https://sonriemexico.org/voluntariado-cortazar/)
 - [Donar ropa en Cortazar](https://sonriemexico.org/donar-ropa/)
 - [Donar juguetes en Cortazar](https://sonriemexico.org/donar-juguetes/)

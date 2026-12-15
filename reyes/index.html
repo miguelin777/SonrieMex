@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWBRHL4EK0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FWBRHL4EK0', { send_page_view: location.hostname !== 'localhost' });
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Colecta de juguetes de Reyes | Sonríe México</title>
+  <meta name="description" content="Dona un juguete para las niñas y niños de las comunidades de Cortazar, Guanajuato. Nuevos o usados en buen estado. Recibimos hasta la noche del 5 de enero. Mándanos mensaje.">
+  <link rel="canonical" href="https://sonriemexico.org/reyes/">
+  <meta name="theme-color" content="#0c2453">
+
+  <meta property="og:site_name" content="Sonríe México">
+  <meta property="og:title" content="Colecta de juguetes de Reyes · Sonríe México">
+  <meta property="og:description" content="Dona un juguete para un niño de las comunidades de Cortazar. Nuevo o usado, completo. Recibimos hasta el 5 de enero.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Colecta de juguetes de Reyes de Sonríe México">
+  <meta property="og:image" content="https://sonriemexico.org/assets/img/reyes/og-reyes.jpg">
+  <meta property="og:url" content="https://sonriemexico.org/reyes/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="shortcut icon" href="/assets/img/sonrieicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/sonriecarita.png">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Caveat:wght@700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/img/reyes/cielo.webp">
+  <link rel="stylesheet" href="/reyes/reyes.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "Colecta de juguetes de Reyes 2027 · Sonríe México × Jóvenes en la Fe",
+    "description": "Colecta de juguetes nuevos o usados en buen estado para las niñas y niños de las comunidades de Cortazar, Guanajuato. Se reciben hasta la noche del 5 de enero de 2027 y se entregan el 6 de enero.",
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-06",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "location": { "@type": "Place", "name": "Cortazar, Guanajuato", "address": { "@type": "PostalAddress", "addressLocality": "Cortazar", "addressRegion": "Guanajuato", "addressCountry": "MX" } },
+    "organizer": { "@type": "NGO", "name": "Sonríe México", "url": "https://sonriemexico.org/" },
+    "isAccessibleForFree": true,
+    "url": "https://sonriemexico.org/reyes/"
+  }
+  </script>
+</head>
+<body>
+
+<!-- ═══════════════ PORTADA ═══════════════ -->
+<header class="top">
+  <a class="top-logo" href="/" aria-label="Ir al inicio de Sonríe México"><img src="/assets/img/sonriepng.png" alt="Sonríe" width="120" height="30"></a>
+  <div class="top-acc">
+    <button class="top-btn" data-compartir aria-label="Compartir esta página">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 3 7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pásala
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-capa" id="capaCielo">
+    <div class="hero-cielo"></div>
+    <canvas id="estrellas" aria-hidden="true"></canvas>
+    <span class="nombre-estrella" data-estrella="0">Melchor</span>
+    <span class="nombre-estrella" data-estrella="1">Gaspar</span>
+    <span class="nombre-estrella" data-estrella="2">Baltasar</span>
+  </div>
+  <div class="hero-duna" id="duna">
+    <img class="duna" src="/assets/img/reyes/duna.webp" alt="" width="1200" height="778">
+    <img class="rey" src="/assets/img/reyes/rey-m.webp" alt="" data-rey="0">
+    <img class="rey" src="/assets/img/reyes/rey-g.webp" alt="" data-rey="1">
+    <img class="rey" src="/assets/img/reyes/rey-b.webp" alt="" data-rey="2">
+  </div>
+  <div class="hero-sombra"></div>
+
+  <div class="hero-arriba">
+    <p class="pastilla">Colecta de juguetes · Reyes</p>
+    <h1 id="titulo"><span class="palabra">Melchor,</span> <span class="palabra">Gaspar,</span> <span class="palabra">Baltasar…</span> <span class="palabra">y</span> <span class="palabra script tu">tú</span></h1>
+  </div>
+
+  <div class="hero-abajo">
+    <p class="hero-frase">Que ningún zapatito amanezca vacío.</p>
+    <div class="hero-ctas">
+      <a class="btn -claro" href="#arma">Donar un juguete</a>
+      <a class="btn -wa" data-wa="Hola Sonríe, quiero donar un juguete para la colecta de Reyes. ¿Cómo se los hago llegar?" href="#" target="_blank" rel="noopener" aria-label="Mandar mensaje por WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>WhatsApp</a>
+    </div>
+    <div class="cuenta" id="cuenta" aria-label="Tiempo que falta para cerrar la colecta">
+      <div><b data-c="d">00</b><span>días</span></div>
+      <div><b data-c="h">00</b><span>horas</span></div>
+      <div><b data-c="m">00</b><span>min</span></div>
+      <div><b data-c="s">00</b><span>seg</span></div>
+    </div>
+    <p class="cuenta-pie" id="cuentaPie">recibimos hasta la noche del 5 de enero</p>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true">
+  <div class="cinta-pista">
+    <span>carritos</span><span>muñecas</span><span>pelotas</span><span>dinosaurios</span><span>peluches</span><span>juegos de mesa</span><span>bicis</span><span>juegos de té</span><span>bloques</span><span>trompos</span>
+    <span>carritos</span><span>muñecas</span><span>pelotas</span><span>dinosaurios</span><span>peluches</span><span>juegos de mesa</span><span>bicis</span><span>juegos de té</span><span>bloques</span><span>trompos</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════ ARMA TU CAJA ═══════════════ -->
+<section class="sec" id="arma">
+  <div class="caja-ancho">
+    <div class="arma-head" data-r>
+      <h2 class="h2">¿Qué juguete tienes?</h2>
+      <p class="lead">Tócalo. Cada juguete es un niño contento el 6 de enero.</p>
+    </div>
+
+    <div class="arma-grid">
+      <div class="juguetes" id="juguetes" role="list"></div>
+
+      <aside class="mi-caja" id="miCaja" aria-live="polite">
+        <div class="caja-top">
+          <img class="caja-rey" id="cajaRey" src="/assets/img/reyes/rey-b.webp" alt="">
+          <h3 id="cajaTitulo">Tu caja está vacía</h3>
+        </div>
+        <div class="huacal" id="huacal">
+          <img class="atras" src="/assets/img/reyes/huacal-atras.webp" alt="" width="360" height="195">
+          <div class="huacal-dentro" id="huacalDentro"></div>
+          <img class="frente" src="/assets/img/reyes/huacal-frente.webp" alt="" width="360" height="195">
+        </div>
+        <ul class="lista" id="lista"><li class="-vacia">toca un juguete</li></ul>
+        <div class="caja-btns">
+          <a class="btn -wa -ancho" id="mandarWA" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Mandar por WhatsApp</a>
+          <a class="btn -borde -claro -ancho" id="mandarIG" href="https://ig.me/m/sonrie_mexico" target="_blank" rel="noopener">Mejor por Instagram</a>
+        </div>
+        <button class="lnk" id="vaciar" type="button">vaciar</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ¿SIRVE? ═══════════════ -->
+<section class="sec" style="padding-top:0">
+  <div class="caja-ancho" style="max-width:720px">
+    <h2 class="h2" data-r>¿Sí sirve?</h2>
+    <div class="sirve" id="sirve" data-r>
+      <div class="preg"><span>¿Está completo?</span><div class="sino" role="group"><button class="si" aria-pressed="false">Sí</button><button class="no" aria-pressed="false">No</button></div></div>
+      <div class="preg"><span>¿Funciona?</span><div class="sino" role="group"><button class="si" aria-pressed="false">Sí</button><button class="no" aria-pressed="false">No</button></div></div>
+      <div class="preg"><span>¿Está limpio?</span><div class="sino" role="group"><button class="si" aria-pressed="false">Sí</button><button class="no" aria-pressed="false">No</button></div></div>
+    </div>
+    <div class="veredicto" id="veredicto" aria-live="polite">
+      <span class="ico" id="vIco">?</span>
+      <div><b id="vTit">Contesta las tres</b><p id="vTxt"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PASOS ═══════════════ -->
+<section class="sec -noche" id="pasos">
+  <div class="caja-ancho" style="max-width:720px">
+    <h2 class="h2" data-r>Así de fácil</h2>
+    <div class="pasos" id="listaPasos">
+      <svg class="camino" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 24 100">
+        <defs>
+          <linearGradient id="luz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8bc2eb"/></linearGradient>
+          <filter id="halo" x="-200%" y="-10%" width="500%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <path d="M12 0 C 4 20, 20 40, 12 60 S 6 85, 12 100" fill="none" stroke="rgba(242,237,227,.12)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <path id="luzHalo" d="M12 0 C 4 20, 20 40, 12 60 S 6 85, 12 100" fill="none" stroke="#8bc2eb" stroke-width="7" opacity=".55" filter="url(#halo)" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        <path id="luzLinea" d="M12 0 C 4 20, 20 40, 12 60 S 6 85, 12 100" fill="none" stroke="url(#luz)" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      </svg>
+      <div class="paso"><span class="estrella" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span><h3>Escoge el juguete</h3></div>
+      <div class="paso"><span class="estrella" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span><h3>Mándanos mensaje</h3></div>
+      <div class="paso"><span class="estrella" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></span><h3>Pasamos por él</h3><p>o quedamos en un lugar</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ A DÓNDE VAN ═══════════════ -->
+<section class="sec -noche" style="padding-top:0">
+  <div class="caja-ancho" style="max-width:720px">
+    <h2 class="h2" data-r>El 6 se los llevamos a los niños de las comunidades</h2>
+    <figure class="foto-entrega" data-r>
+      <img src="/assets/img/reyes/entrega.webp" alt="La banda de Sonríe con la camioneta llena después de una entrega en Cortazar" loading="lazy" width="900" height="675">
+    </figure>
+    <div class="dato" data-r>
+      <b><span data-cuenta="70">70</span>+</b>
+      <span>niños con regalo en Reyes 2024</span>
+    </div>
+    <a class="btn -borde -claro" data-wa="Hola, quiero acompañarlos a entregar los juguetes de Reyes" href="#" target="_blank" rel="noopener" data-r>Quiero ir a la entrega</a>
+  </div>
+</section>
+
+<!-- ═══════════════ NEGOCIOS Y DINERO ═══════════════ -->
+<section class="sec">
+  <div class="caja-ancho">
+    <div class="dos-tarjetas">
+      <article class="tarjeta" data-r>
+        <h3>¿Tienes negocio?</h3>
+        <div class="da"><span>juguetes</span><span>dulces</span><span>piñatas</span><span>bolsitas</span><span>una caja en tu mostrador</span></div>
+        <p>Sales en el video de la entrega.</p>
+        <a class="btn -ancho" data-wa="Hola, tengo un negocio y me gustaría ayudar con la colecta de Reyes" href="#" target="_blank" rel="noopener">Escríbenos</a>
+      </article>
+      <article class="tarjeta" data-r>
+        <h3>¿Prefieres dar dinero?</h3>
+        <p>Compramos el juguete y te mandamos foto del ticket.</p>
+        <a class="btn -borde -ancho" data-wa="Hola, prefiero aportar dinero para los juguetes de Reyes, ¿me pasan los datos?" href="#" target="_blank" rel="noopener">Pedir los datos</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ COMPARTE ═══════════════ -->
+<section class="sec comparte" style="padding-top:0">
+  <div class="caja-ancho">
+    <h2 class="h2" data-r>Siempre hay una tía con juguetes guardados</h2>
+    <p data-r>Pásala al grupo de la familia.</p>
+    <div class="comparte-btns">
+      <button class="btn" data-compartir type="button">Compartir</button>
+    </div>
+    <div class="caravana" aria-hidden="true">
+      <img src="/assets/img/reyes/rey-m.webp" alt="" loading="lazy">
+      <img src="/assets/img/reyes/rey-g.webp" alt="" loading="lazy">
+      <img src="/assets/img/reyes/rey-b.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DUDAS ═══════════════ -->
+<section class="sec faq" style="padding-top:0">
+  <div class="caja-ancho" style="max-width:720px">
+    <h2 class="h2" data-r>Dudas</h2>
+    <details>
+      <summary>¿Pueden ser usados?<i aria-hidden="true"></i></summary>
+      <p class="resp">Sí, si están completos y funcionan.</p>
+    </details>
+    <details>
+      <summary>¿Dónde los dejo?<i aria-hidden="true"></i></summary>
+      <p class="resp">Mándanos mensaje y nos ponemos de acuerdo.</p>
+    </details>
+    <details>
+      <summary>¿A quién le llegan?<i aria-hidden="true"></i></summary>
+      <p class="resp">A niñas y niños de las comunidades de Cortazar. La hacemos con Jóvenes en la Fe.</p>
+    </details>
+    <details>
+      <summary>¿Dan recibo deducible?<i aria-hidden="true"></i></summary>
+      <p class="resp">Todavía no. Aún no somos asociación civil.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="caja-ancho">
+    <p class="grande">gracias <span class="script">por ser Rey Mago</span></p>
+    <nav class="pie-links" aria-label="Ligas">
+      <a href="https://www.instagram.com/sonrie_mexico/" target="_blank" rel="noopener">@sonrie_mexico</a>
+      <a href="https://www.instagram.com/jovenes_enlafe/" target="_blank" rel="noopener">@jovenes_enlafe</a>
+      <a href="/">← sonriemexico.org</a>
+    </nav>
+    <div class="pie-legal"><span>© 2026 Sonríe México · Cortazar, Gto.</span><span>Hecho por chavos de aquí</span></div>
+  </div>
+</footer>
+
+<!-- barra fija del celular -->
+<div class="barra" id="barra">
+  <div class="barra-in">
+    <div class="barra-caja" id="barraCaja"><img src="/assets/img/reyes/huacal-frente.webp" alt=""><b id="barraNum">0</b></div>
+    <div class="barra-txt" id="barraTxt">Dona un juguete<small>para un niño de Cortazar</small></div>
+    <a class="btn" id="barraBtn" href="#arma">Armar caja</a>
+  </div>
+</div>
+
+
+<div class="gracias" id="gracias" hidden>
+  <div class="gracias-in" role="dialog" aria-modal="true" aria-labelledby="gTit">
+    <div class="gracias-reyes"><img src="/assets/img/reyes/rey-m.webp" alt=""><img src="/assets/img/reyes/rey-g.webp" alt=""><img src="/assets/img/reyes/rey-b.webp" alt=""></div>
+    <h3 id="gTit">¡Gracias, Rey Mago!</h3>
+    <p id="gTxt">Ahorita te contestamos.</p>
+    <button class="btn -ancho" data-compartir type="button">Pásala para que otro se anime</button>
+    <button class="lnk -oscuro" id="gCerrar" type="button">cerrar</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/reyes/reyes.js" defer></script>
+</body>
+</html>

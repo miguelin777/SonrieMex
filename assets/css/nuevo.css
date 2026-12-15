@@ -772,7 +772,7 @@ html.sm-anim [data-clip] img { transform: scale(1.22); }
   padding-block: clamp(6rem, 18vh, 13rem);
   background:
     linear-gradient(rgba(250, 246, 239, 0.72), rgba(250, 246, 239, 0.72)),
-    url("https://images.unsplash.com/photo-1603484477859-abe6a73f9366?q=80&w=1600&auto=format&fit=crop") center / cover;
+    url("../img/sonriet.webp") center / cover;
 }
 
 .sm-donar-grid {
@@ -1111,7 +1111,7 @@ html.sm-anim [data-clip] img { transform: scale(1.22); }
 
 .sm-ig-item {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 0.5rem;
   display: block;
@@ -1424,4 +1424,15 @@ html.lenis {
   html.sm-anim [data-clip] img { transform: none; }
 
   .sm *, .sm *::before, .sm *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Instagram: texto, botones y marca de reel */
+.sm .sm-ig-sub { margin: 0.8rem 0 0; max-width: 40ch; }
+.sm-ig-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.sm-ig-tipo {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff; background: rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }

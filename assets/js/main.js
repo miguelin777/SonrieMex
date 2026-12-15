@@ -100,8 +100,8 @@ setInterval(cambiarHero, 14003);
 const switchableImage = document.getElementById("switchable-image");
 
 if (switchableImage) {
-  const frame1 = "./assets/img/1png-removebg-preview.png";
-  const frame2 = "./assets/img/2png-removebg-preview.png";
+  const frame1 = "./assets/img/1png-removebg-preview.webp";
+  const frame2 = "./assets/img/2png-removebg-preview.webp";
   [frame1, frame2].forEach((src) => { const im = new Image(); im.src = src; });
 
   let mostrandoFrame1 = true;

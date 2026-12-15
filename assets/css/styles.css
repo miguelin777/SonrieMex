@@ -343,7 +343,7 @@ body.dark-theme {
 /* Ajustes de las franjas de color para cada sección */
 .section-one {
   background-color: transparent; /* Elimina el fondo azul */
-  background-image: url('./../img/bg4.png'); /* Agrega la imagen de fondo */
+  background-image: url('./../img/bg4.webp'); /* Agrega la imagen de fondo */
 }
 /* Imagen en la parte superior izquierda, detrás del texto */
 /* Imagen en la parte superior izquierda, detrás del texto */
@@ -351,17 +351,17 @@ body.dark-theme {
 
 .section-two {
   background-color: transparent; /* Elimina el fondo azul */
-  background-image: url('./../img/bg2.png'); /* Agrega la imagen de fondo */
+  background-image: url('./../img/bg2.webp'); /* Agrega la imagen de fondo */
 }
 
 .section-three {
   background-color: transparent; /* Elimina el fondo azul */
-  background-image: url('./../img/bg5.png'); /* Agrega la imagen de fondo */
+  background-image: url('./../img/bg5.webp'); /* Agrega la imagen de fondo */
 }
 
 .section-four {
   background-color: transparent; /* Elimina el fondo azul */
-  background-image: url('./../img/bg2.png'); /* Agrega la imagen de fondo */
+  background-image: url('./../img/bg2.webp'); /* Agrega la imagen de fondo */
 }
 
 /* Grid y contenido más centrado */

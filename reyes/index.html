@@ -115,33 +115,54 @@
 
 <main>
 
-<!-- ═══════════════ ARMA TU CAJA ═══════════════ -->
-<section class="sec" id="arma">
+<!-- ═══════════════ EL ZAPATITO (escena fija al bajar) ═══════════════ -->
+<section class="zapato" id="zapato" aria-label="La mañana del 6 de enero">
+  <div class="zapato-pin">
+    <div class="zapato-luz" aria-hidden="true"></div>
+    <div class="zapato-textos">
+      <p class="zt" data-z="0">La mañana del 6…</p>
+      <p class="zt" data-z="1">un niño corre a ver su zapatito.</p>
+      <p class="zt -grande" data-z="2">¿Qué va a encontrar?</p>
+    </div>
+    <div class="zapato-piso" aria-hidden="true">
+      <img class="zj" data-c="0" src="/assets/img/reyes/j-balon.webp" alt="">
+      <img class="zj" data-c="1" src="/assets/img/reyes/j-peluche.webp" alt="">
+      <img class="zj" data-c="2" src="/assets/img/reyes/j-carrito.webp" alt="">
+      <img class="zj" data-c="3" src="/assets/img/reyes/j-muneca.webp" alt="">
+      <img class="zapatos -nina" src="/assets/img/reyes/zapatos-nina.webp" alt="">
+      <img class="zapatos -tenis" src="/assets/img/reyes/tenis.webp" alt="">
+    </div>
+    <a class="zapato-cta btn -claro" href="#arma">Tú decides</a>
+  </div>
+</section>
+
+<!-- ═══════════════ CATÁLOGO: encierra el juguete ═══════════════ -->
+<section class="sec catalogo" id="arma">
   <div class="caja-ancho">
-    <div class="arma-head" data-r>
-      <h2 class="h2">¿Qué juguete tienes?</h2>
-      <p class="lead">Tócalo. Cada juguete es un niño contento el 6 de enero.</p>
+    <div class="arma-head">
+      <h2 class="h2" data-r>Encierra el que <span class="encerrado">tienes<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M18 46c6-26 62-38 112-34 42 3 66 14 62 30-5 20-62 30-112 28C34 68 8 60 14 40 18 26 40 16 70 12"/></svg></span></h2>
+      <p class="lead" data-r>Como en el catálogo de la juguetería. Cada juguete es un niño contento.</p>
     </div>
 
     <div class="arma-grid">
       <div class="juguetes" id="juguetes" role="list"></div>
 
-      <aside class="mi-caja" id="miCaja" aria-live="polite">
-        <div class="caja-top">
-          <img class="caja-rey" id="cajaRey" src="/assets/img/reyes/rey-b.webp" alt="">
-          <h3 id="cajaTitulo">Tu caja está vacía</h3>
+      <aside class="carta" id="miCaja" aria-live="polite">
+        <div class="carta-hoja">
+          <img class="carta-huacal" id="huacalMini" src="/assets/img/reyes/huacal-frente.webp" alt="">
+          <p class="carta-saludo">Queridos Reyes Magos:</p>
+          <p class="carta-texto" id="cartaTexto">Todavía no encierras ningún juguete.</p>
+          <ul class="carta-lista" id="lista"></ul>
+          <label class="carta-nombre">
+            <span>Atentamente,</span>
+            <input id="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="tu nombre (si quieres)">
+          </label>
         </div>
-        <div class="huacal" id="huacal">
-          <img class="atras" src="/assets/img/reyes/huacal-atras.webp" alt="" width="360" height="195">
-          <div class="huacal-dentro" id="huacalDentro"></div>
-          <img class="frente" src="/assets/img/reyes/huacal-frente.webp" alt="" width="360" height="195">
+        <div class="carta-btns">
+          <a class="btn -wa -ancho" id="mandarWA" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Mandar mi carta</a>
+          <a class="btn -borde -ancho" id="mandarIG" href="https://ig.me/m/sonrie_mexico" target="_blank" rel="noopener">Mejor por Instagram</a>
         </div>
-        <ul class="lista" id="lista"><li class="-vacia">toca un juguete</li></ul>
-        <div class="caja-btns">
-          <a class="btn -wa -ancho" id="mandarWA" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Mandar por WhatsApp</a>
-          <a class="btn -borde -claro -ancho" id="mandarIG" href="https://ig.me/m/sonrie_mexico" target="_blank" rel="noopener">Mejor por Instagram</a>
-        </div>
-        <button class="lnk" id="vaciar" type="button">vaciar</button>
+        <h3 class="vh" id="cajaTitulo"></h3>
       </aside>
     </div>
   </div>
@@ -276,7 +297,7 @@
   <div class="barra-in">
     <div class="barra-caja" id="barraCaja"><img src="/assets/img/reyes/huacal-frente.webp" alt=""><b id="barraNum">0</b></div>
     <div class="barra-txt" id="barraTxt">Dona un juguete<small>para un niño de Cortazar</small></div>
-    <a class="btn" id="barraBtn" href="#arma">Armar caja</a>
+    <a class="btn" id="barraBtn" href="#arma">Encerrar</a>
   </div>
 </div>
 

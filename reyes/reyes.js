@@ -257,7 +257,8 @@
     const sep = ancho * 1.05;
     const ida = 90000; // 90 s por vuelta
     const desde = dunaBox.w * 0.04, hasta = dunaBox.w * (W >= 760 ? 0.62 : 0.6);
-    const u = quieto ? 0.45 : ((t + 30000) % ida) / ida;
+    const extra = quieto ? 0 : Math.min(scrollY / Math.max(H, 1), 1) * 0.22;
+    const u = quieto ? 0.45 : (((t + 30000) % ida) / ida + extra) % 1;
     const fade = quieto ? 1 : Math.min(1, u * 12, (1 - u) * 12);
     reyes.forEach((el, i) => {
       const x = desde + (hasta - desde) * u + (2 - i) * sep;
@@ -295,6 +296,7 @@
   addEventListener("resize", () => { clearTimeout(tRes); tRes = setTimeout(medir, 150); });
 
   // parallax suave
+  const arriba = $(".hero-arriba");
   if (!quieto) {
     let ticking = false;
     addEventListener("scroll", () => {
@@ -304,9 +306,24 @@
         const y = Math.min(scrollY, H);
         capa.style.transform = `translate3d(0,${y * 0.32}px,0)`;
         duna.style.transform = `translate3d(0,${y * 0.1}px,0)`;
+        arriba.style.transform = `translate3d(0,${y * -0.18}px,0)`;
+        arriba.style.opacity = String(Math.max(0, 1 - y / (H * 0.55)));
         ticking = false;
       });
     }, { passive: true });
+  }
+
+  // la cinta acelera cuando bajas rápido
+  const cintaAnim = () => { const a = $(".cinta-pista"); return a && a.getAnimations ? a.getAnimations()[0] : null; };
+  if (!quieto) {
+    let yAnt = scrollY, vel = 0;
+    addEventListener("scroll", () => { vel = Math.min(Math.abs(scrollY - yAnt), 80); yAnt = scrollY; }, { passive: true });
+    (function frena() {
+      const an = cintaAnim();
+      if (an) an.playbackRate = 1 + vel * 0.12;
+      vel *= 0.9;
+      requestAnimationFrame(frena);
+    })();
   }
 
   const dunaImg = $(".duna", duna);
@@ -332,180 +349,228 @@
   }
   tic();
 
-  /* ═════════════ ARMA TU CAJA ═════════════ */
+  /* ═════════════ CATÁLOGO: encierra el juguete ═════════════ */
   const cont = $("#juguetes");
-  const huacal = $("#huacal");
-  const dentro = $("#huacalDentro");
   const lista = $("#lista");
   const barra = $("#barra");
   const barraCaja = $("#barraCaja");
+  const carta = $("#miCaja");
+  const nombreIn = $("#nombre");
   let caja = {};
-  let colocados = []; // ids en el orden en que cayeron (para dibujar el huacal)
   try {
     const g = JSON.parse(localStorage.getItem("sonrie-reyes-caja") || "{}");
-    if (g && g.caja) { caja = g.caja; colocados = g.colocados || []; }
+    if (g && g.caja) caja = g.caja;
+    if (g && g.nombre) nombreIn.value = g.nombre;
   } catch (e) {}
 
-  cont.innerHTML = JUGUETES.map((j) => `
-    <div class="jug" role="listitem" data-id="${j.id}" tabindex="0" aria-label="Agregar ${j.uno}">
-      <div class="jug-img">${j.id === "otro" ? "<span>¿?</span>" : `<img src="${img(j.id)}" alt="" loading="lazy" draggable="false">`}</div>
-      <span class="jug-nom">${j.nom}</span>
-      <span class="jug-mas" aria-hidden="true">+</span>
-      <span class="jug-num" aria-hidden="true">0</span>
-      <button class="jug-menos" type="button" aria-label="Quitar ${j.uno}">−</button>
+  // tamaños (como se verían en un catálogo) y giros
+  const TAM = { carrito: 0.86, muneca: 1, balon: 0.62, dino: 0.9, peluche: 0.86, te: 0.72, bloques: 0.8, bici: 0.95, cocinita: 1, camion: 0.85, lele: 0.88, patines: 0.78, loteria: 0.76, luchador: 0.86, trompo: 0.62, otro: 0.7 };
+  const CIRCULOS = [
+    "M100 14C52 12 14 44 16 98c2 52 44 88 92 86 50-2 80-40 78-90-2-46-36-82-90-80-26 1-48 12-60 26",
+    "M112 18c-50-8-96 24-98 78-2 50 38 92 90 90 52-2 86-36 84-86-1-44-30-78-78-84-22-2-44 4-60 16",
+    "M96 12C46 16 10 52 18 104c8 46 50 80 96 74 46-6 76-46 70-94-6-42-40-74-86-72-30 1-54 16-66 34",
+  ];
+  const marcaSvg = (i) => `<svg class="circulo" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><path d="${CIRCULOS[i % 3]}" pathLength="1"/></svg>`;
+
+  cont.innerHTML = JUGUETES.map((j, i) => `
+    <div class="jug" role="button" tabindex="0" data-id="${j.id}" aria-label="Encerrar ${j.uno}" style="--rot:${(((i * 47) % 11) - 5)}deg;--tam:${TAM[j.id]}">
+      <div class="jug-foto">
+        ${marcaSvg(i)}
+        ${j.id === "otro" ? '<span class="jug-otro">¿otro?</span>' : `<img src="${img(j.id)}" alt="" loading="lazy" draggable="false">`}
+        <span class="jug-x" aria-hidden="true"></span>
+      </div>
+      <span class="jug-etq"><i aria-hidden="true"></i>${j.nom.toLowerCase()}</span>
     </div>`).join("");
-  $$(".jug").forEach((el) => { if (el.dataset.id === "otro") el.classList.add("-otro"); });
 
   const total = () => Object.values(caja).reduce((a, b) => a + b, 0);
+  const nombre = () => nombreIn.value.trim().replace(/\s+/g, " ");
+  const cosa = (j) => `${caja[j.id]} ${caja[j.id] === 1 ? j.uno : j.varios}`;
+  function enLista(arr) {
+    if (arr.length < 2) return arr.join("");
+    return arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1];
+  }
 
   function mensaje() {
-    const items = JUGUETES.filter((j) => caja[j.id]).map((j) => `• ${caja[j.id]} ${caja[j.id] === 1 ? j.uno : j.varios}`);
-    if (!items.length) return "Hola Sonríe, quiero donar un juguete para la colecta de Reyes. ¿Cómo se los hago llegar?";
-    return `Hola Sonríe 😁 Quiero donar para la colecta de Reyes:\n${items.join("\n")}\n¿Cómo se los hago llegar?`;
+    const items = JUGUETES.filter((j) => caja[j.id]).map((j) => `• ${cosa(j)}`);
+    const soy = nombre() ? ` Soy ${nombre()}.` : "";
+    if (!items.length) return `Hola Sonríe.${soy} Quiero donar un juguete para la colecta de Reyes. ¿Cómo se los hago llegar?`;
+    return `Hola Sonríe 😁${soy} Quiero donar para la colecta de Reyes:\n${items.join("\n")}\n¿Cómo se los hago llegar?`;
   }
 
   function guardar() {
-    try { localStorage.setItem("sonrie-reyes-caja", JSON.stringify({ caja, colocados })); } catch (e) {}
+    try { localStorage.setItem("sonrie-reyes-caja", JSON.stringify({ caja, nombre: nombre() })); } catch (e) {}
   }
 
-  function pintarHuacal(nuevo) {
-    const max = 9;
-    const vis = colocados.slice(-max);
-    dentro.innerHTML = "";
-    vis.forEach((id, i) => {
-      const im = document.createElement("img");
-      im.src = id === "otro" ? "/assets/img/reyes/j-peluche.webp" : img(id);
-      im.alt = "";
-      const col = i % 3, fila = Math.floor(i / 3);
-      im.style.left = `${4 + col * 30 + (fila % 2) * 8}%`;
-      im.style.bottom = `${fila * 16}%`;
-      im.style.setProperty("--r", `${((i * 37) % 24) - 12}deg`);
-      im.style.zIndex = 10 - fila;
-      if (!(nuevo && i === vis.length - 1)) im.style.animation = "none";
-      dentro.appendChild(im);
-    });
-  }
-
-  function pintar(nuevo) {
+  let textoAnt = "";
+  function pintar() {
     const n = total();
-    $$(".jug").forEach((el) => {
+    $$(".jug", cont).forEach((el) => {
       const c = caja[el.dataset.id] || 0;
       el.classList.toggle("-si", c > 0);
-      $(".jug-num", el).textContent = c;
+      $(".jug-x", el).textContent = c > 1 ? `×${c}` : "";
     });
-    $("#cajaTitulo").textContent = n === 0 ? "Tu caja está vacía" : n === 1 ? "Ya eres Rey Mago de 1 niño" : `Ya eres Rey Mago de ${n} niños`;
-    $("#miCaja").classList.toggle("-hay", n > 0);
-    lista.innerHTML = n === 0
-      ? '<li class="-vacia">toca un juguete</li>'
-      : JUGUETES.filter((j) => caja[j.id]).map((j) => `<li>${caja[j.id]} ${caja[j.id] === 1 ? j.uno : j.varios}</li>`).join("");
+    const cosas = JUGUETES.filter((j) => caja[j.id]);
+    const txt = n === 0
+      ? "Todavía no encierras ningún juguete."
+      : `Este año les mando ${enLista(cosas.map((j) => `<b>${cosa(j)}</b>`))} para los niños de las comunidades de Cortazar.`;
+    const ct = $("#cartaTexto");
+    if (txt !== textoAnt) {
+      ct.innerHTML = txt;
+      if (!quieto && textoAnt) { ct.classList.remove("-escribe"); void ct.offsetWidth; ct.classList.add("-escribe"); }
+      textoAnt = txt;
+    }
+    lista.innerHTML = cosas.map((j) => `
+      <li><span>${cosa(j)}</span>
+        <button type="button" data-menos="${j.id}" aria-label="Quitar ${j.uno}">−</button>
+        <button type="button" data-mas="${j.id}" aria-label="Agregar ${j.uno}">+</button></li>`).join("");
+    carta.classList.toggle("-hay", n > 0);
+    $("#cajaTitulo").textContent = n === 0 ? "Tu carta está vacía" : `Ya eres Rey Mago de ${n} ${n === 1 ? "niño" : "niños"}`;
     $("#mandarWA").href = wa(mensaje());
-    pintarHuacal(nuevo);
 
-    // barra de abajo
     $("#barraNum").textContent = n;
     barra.classList.toggle("-lleno", n > 0);
     const bt = $("#barraBtn");
     if (n > 0) {
-      $("#barraTxt").innerHTML = `Tu caja: ${n} ${n === 1 ? "juguete" : "juguetes"}<small>lista para mandar</small>`;
-      bt.textContent = "Mandar";
-      bt.href = wa(mensaje());
-      bt.target = "_blank"; bt.rel = "noopener";
+      $("#barraTxt").innerHTML = `Ya eres Rey Mago<small>de ${n} ${n === 1 ? "niño" : "niños"}</small>`;
+      bt.textContent = "Ver mi carta";
+      bt.href = "#miCaja";
     } else {
-      $("#barraTxt").innerHTML = "Dona un juguete<small>para un niño de Cortazar</small>";
-      bt.textContent = "Armar caja";
+      $("#barraTxt").innerHTML = "Encierra un juguete<small>para un niño de Cortazar</small>";
+      bt.textContent = "Encerrar";
       bt.href = "#arma";
-      bt.removeAttribute("target");
     }
     guardar();
   }
 
   function enVista(el) {
     const r = el.getBoundingClientRect();
-    return r.top < innerHeight - 40 && r.bottom > 40 && r.width > 0;
+    return r.top < innerHeight - 60 && r.bottom > 60 && r.width > 0;
   }
+  function brincar(el) { el.classList.remove("-brinca"); void el.offsetWidth; el.classList.add("-brinca"); }
 
   function volar(desde, id) {
-    const destino = enVista(huacal) ? huacal : barraCaja;
+    const destino = enVista(carta) ? $("#huacalMini") : barraCaja;
     if (quieto || !desde) return brincar(destino);
     const a = desde.getBoundingClientRect(), b = destino.getBoundingClientRect();
     const f = document.createElement("img");
     f.className = "vuela";
-    f.src = id === "otro" ? "/assets/img/reyes/j-peluche.webp" : img(id);
-    const tam = Math.min(a.width, a.height, 120);
+    f.src = id === "otro" ? img("peluche") : img(id);
+    const tam = Math.min(a.width, a.height, 110);
     f.style.cssText = `left:${a.left + a.width / 2 - tam / 2}px;top:${a.top + a.height / 2 - tam / 2}px;width:${tam}px;height:${tam}px`;
     document.body.appendChild(f);
     const dx = b.left + b.width / 2 - (a.left + a.width / 2);
     const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const arco = Math.min(-80, dy * 0.25 - 80);
     f.animate([
       { transform: "translate(0,0) scale(1) rotate(0)" },
-      { transform: `translate(${dx * 0.5}px,${dy * 0.5 + arco}px) scale(.8) rotate(-14deg)`, offset: 0.5 },
-      { transform: `translate(${dx}px,${dy}px) scale(.25) rotate(8deg)`, opacity: 0.6 },
-    ], { duration: 650, easing: "cubic-bezier(.45,0,.25,1)" }).onfinish = () => {
+      { transform: `translate(${dx * 0.45}px,${dy * 0.45 - 110}px) scale(.85) rotate(-18deg)`, offset: 0.45 },
+      { transform: `translate(${dx}px,${dy}px) scale(.22) rotate(10deg)`, opacity: 0.5 },
+    ], { duration: 720, easing: "cubic-bezier(.45,0,.25,1)" }).onfinish = () => {
       f.remove();
       brincar(destino);
       chispas(b.left + b.width / 2, b.top + b.height / 3, 6);
     };
   }
 
-  function brincar(el) {
-    el.classList.remove("-brinca");
-    void el.offsetWidth;
-    el.classList.add("-brinca");
-  }
-
   function agregar(id, el) {
+    const nuevo = !caja[id];
     caja[id] = (caja[id] || 0) + 1;
-    colocados.push(id);
-    navigator.vibrate && navigator.vibrate(12);
-    pintar(true);
-    const num = $(".jug-num", el);
-    num.classList.remove("-pop"); void num.offsetWidth; num.classList.add("-pop");
-    volar($(".jug-img", el), id);
-    masUno(el);
+    navigator.vibrate && navigator.vibrate(nuevo ? [10, 30, 10] : 12);
+    pintar();
+    if (el) {
+      const foto = $(".jug-foto", el);
+      foto.classList.remove("-salta"); void foto.offsetWidth; foto.classList.add("-salta");
+      volar($("img", foto) || foto, id);
+      masUno(el);
+    }
     if (total() === 1) evento("reyes_primer_juguete");
   }
-
   function quitar(id) {
     if (!caja[id]) return;
     caja[id]--;
     if (!caja[id]) delete caja[id];
-    const k = colocados.lastIndexOf(id);
-    if (k > -1) colocados.splice(k, 1);
-    pintar(false);
+    pintar();
   }
 
   cont.addEventListener("click", (e) => {
     const card = e.target.closest(".jug");
-    if (!card) return;
-    if (e.target.closest(".jug-menos")) { e.stopPropagation(); return quitar(card.dataset.id); }
-    agregar(card.dataset.id, card);
+    if (card) agregar(card.dataset.id, card);
   });
   cont.addEventListener("keydown", (e) => {
     const card = e.target.closest(".jug");
     if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); agregar(card.dataset.id, card); }
   });
-
-  $("#vaciar").addEventListener("click", () => { caja = {}; colocados = []; pintar(false); });
-
-  $("#mandarWA").addEventListener("click", (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    chispas(r.left + r.width / 2, r.top, 14);
-    evento("reyes_whatsapp", { juguetes: total() });
+  lista.addEventListener("click", (e) => {
+    const m = e.target.closest("[data-menos]"), p = e.target.closest("[data-mas]");
+    if (m) quitar(m.dataset.menos);
+    if (p) agregar(p.dataset.mas, null);
   });
-  $("#barraBtn").addEventListener("click", () => { if (total()) evento("reyes_whatsapp", { juguetes: total(), desde: "barra" }); });
+  nombreIn.addEventListener("input", () => { $("#mandarWA").href = wa(mensaje()); guardar(); });
 
+  // mandar: la carta sale volando
+  function mandarCarta() {
+    const hoja = $(".carta-hoja", carta);
+    if (!quieto) {
+      hoja.classList.remove("-vuela"); void hoja.offsetWidth; hoja.classList.add("-vuela");
+      setTimeout(() => hoja.classList.remove("-vuela"), 1500);
+    }
+    darGracias();
+  }
+  $("#mandarWA").addEventListener("click", () => { evento("reyes_whatsapp", { juguetes: total() }); mandarCarta(); });
   $("#mandarIG").addEventListener("click", () => {
-    const txt = mensaje();
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
-    avisar("Copiamos tu mensaje. Nomás pégalo en el chat");
+    if (navigator.clipboard) navigator.clipboard.writeText(mensaje()).catch(() => {});
+    avisar("Copiamos tu carta. Nomás pégala en el chat");
     evento("reyes_instagram", { juguetes: total() });
+    mandarCarta();
   });
 
-  pintar(false);
+  // la barra se esconde cuando la carta ya está a la vista
+  let cartaVisible = false, heroFuera = false, zapVisible = false;
+  const barraVis = () => barra.classList.toggle("-vis", heroFuera && !cartaVisible && !zapVisible);
+  new IntersectionObserver(([e]) => { zapVisible = e.isIntersecting; barraVis(); }, { threshold: 0, rootMargin: "0px 0px -35% 0px" }).observe($("#zapato"));
+  new IntersectionObserver(([e]) => { heroFuera = !e.isIntersecting; barraVis(); }, { threshold: 0.25 }).observe(hero);
+  new IntersectionObserver(([e]) => { cartaVisible = e.isIntersecting; barraVis(); }, { threshold: 0.35 }).observe(carta);
 
-  // barra fija: aparece al salir de la portada
-  new IntersectionObserver(([e]) => barra.classList.toggle("-vis", !e.isIntersecting), { threshold: 0.25 }).observe(hero);
+  // los juguetes entran al bajar y flotan a distinta velocidad
+  const jugs = $$(".jug", cont);
+  const ioJ = new IntersectionObserver((ents) => ents.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("-entra"); ioJ.unobserve(e.target); }
+  }), { threshold: 0.2, rootMargin: "0px 0px -4% 0px" });
+  jugs.forEach((el, i) => { el.style.transitionDelay = `${(i % 2) * 90}ms`; ioJ.observe(el); });
+  if (!quieto) {
+    let tk = false;
+    const flota = () => {
+      const c = innerHeight / 2;
+      jugs.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) return;
+        const k = (i % 2 ? -0.07 : 0.04) * (0.8 + (i % 3) * 0.2);
+        el.style.setProperty("--py", `${((r.top + r.height / 2) - c) * k}px`);
+      });
+      tk = false;
+    };
+    addEventListener("scroll", () => { if (!tk) { tk = true; requestAnimationFrame(flota); } }, { passive: true });
+    flota();
+  }
+
+  pintar();
+
+  /* ═════════════ EL ZAPATITO: escena fija ═════════════ */
+  const zap = $("#zapato");
+  const zTextos = $$(".zt", zap), zJug = $$(".zj", zap);
+  function escenaZapato() {
+    const r = zap.getBoundingClientRect();
+    const p = quieto ? 1 : Math.min(Math.max(-r.top / Math.max(r.height - innerHeight, 1), 0), 1);
+    zTextos.forEach((t, i) => t.classList.toggle("-on", p > [0.02, 0.2, 0.42][i]));
+    zJug.forEach((t, i) => t.classList.toggle("-cae", p > 0.5 + i * 0.09));
+    zap.style.setProperty("--p", p.toFixed(3));
+    zap.classList.toggle("-fin", p > 0.86);
+  }
+  if (quieto) { zap.classList.add("-quieto"); escenaZapato(); }
+  else {
+    let tz = false;
+    addEventListener("scroll", () => { if (!tz) { tz = true; requestAnimationFrame(() => { escenaZapato(); tz = false; }); } }, { passive: true });
+    escenaZapato();
+  }
 
   /* ═════════════ LIGAS DE WHATSAPP CON MENSAJE ═════════════ */
   $$("[data-wa]").forEach((a) => {
@@ -613,8 +678,5 @@
   $("#gCerrar").addEventListener("click", cerrar);
   gracias.addEventListener("click", (e) => { if (e.target === gracias) cerrar(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
-  $("#mandarWA").addEventListener("click", darGracias);
-  $("#mandarIG").addEventListener("click", darGracias);
-  $("#barraBtn").addEventListener("click", () => { if (total()) darGracias(); });
   $(".hero-ctas .-wa").addEventListener("click", darGracias);
 })();

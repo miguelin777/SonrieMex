@@ -202,7 +202,7 @@
 
     <!--=============== CSS ===============-->
     <link rel="stylesheet" href="assets/css/styles.css?v=2" />
-    <link rel="stylesheet" href="assets/css/nuevo.css?v=2" />
+    <link rel="stylesheet" href="assets/css/nuevo.css?v=5" />
 </head>
 
   <body>
@@ -330,8 +330,40 @@
             <a href="#about" class="section-button">Participa Ahora</a>
           </div>
           <div class="image-content">
-            <div class="image-wrapper">
-              <img id="switchable-image" src="./assets/img/2png-removebg-preview.webp" alt="Jóvenes voluntarios de Sonríe México en Cortazar, Guanajuato" class="animated-image" width="572" height="436" />
+            <div class="ig-cel" id="igCel" aria-label="Lo último de Sonríe en Instagram">
+              <div class="ig-cel-top">
+                <img src="/favicon-192.png" alt="" width="34" height="34" loading="lazy">
+                <div class="ig-cel-quien"><b>sonrie_mexico</b><span>+36 mil en redes</span></div>
+                <a class="ig-cel-seguir" href="https://www.instagram.com/sonrie_mexico/" target="_blank" rel="noopener">Seguir</a>
+              </div>
+              <div class="ig-cel-barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="ig-cel-pantalla">
+                <a class="ig-cel-s -on" href="https://www.instagram.com/sonrie_mexico/reel/Dg1c3C1xabQ/" target="_blank" rel="noopener" data-tipo="reel">
+                  <img src="./assets/img/ig/Dg1c3C1xabQ.webp" alt="Reel: la chamarra de la suerte con Don Arturo" width="360" height="640" loading="lazy">
+                </a>
+                <a class="ig-cel-s" href="https://www.instagram.com/sonrie_mexico/p/DgyMd0rjlR4/" target="_blank" rel="noopener" data-tipo="post">
+                  <img data-src="./assets/img/ig/DgyMd0rjlR4.webp" alt="Carrusel de la colecta de juguetes de Reyes" width="360" height="640">
+                </a>
+                <a class="ig-cel-s" href="https://www.instagram.com/sonrie_mexico/reel/Dg7-XImxfOr/" target="_blank" rel="noopener" data-tipo="reel">
+                  <img data-src="./assets/img/ig/Dg7-XImxfOr.webp" alt="Reel con una señora vendedora de Cortazar" width="360" height="640">
+                </a>
+                <a class="ig-cel-s" href="https://www.instagram.com/sonrie_mexico/reel/DU4S6xqDsQa/" target="_blank" rel="noopener" data-tipo="reel">
+                  <img data-src="./assets/img/ig/DU4S6xqDsQa.webp" alt="Reel con un señor vendedor en la calle" width="360" height="640">
+                </a>
+                <a class="ig-cel-s" href="https://www.instagram.com/sonrie_mexico/p/DgbgZsBjul6/" target="_blank" rel="noopener" data-tipo="post">
+                  <img data-src="./assets/img/ig/DgbgZsBjul6.webp" alt="Carrusel de la campaña de ropa de invierno" width="360" height="640">
+                </a>
+                <a class="ig-cel-s" href="https://www.instagram.com/sonrie_mexico/reel/Dg89PxntusQ/" target="_blank" rel="noopener" data-tipo="reel">
+                  <img data-src="./assets/img/ig/Dg89PxntusQ.webp" alt="Reel de voluntarios ayudando a un señor" width="360" height="640">
+                </a>
+                <span class="ig-cel-tipo" id="igTipo" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Reel</span>
+              </div>
+              <div class="ig-cel-pie" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20s-7-4.4-9.2-8.6C1.3 8.6 3 5 6.4 5c2 0 3.5 1.1 4.3 2.6h2.6C14.1 6.1 15.6 5 17.6 5 21 5 22.7 8.6 21.2 11.4 19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 4 10 14M21 4l-6.5 16-3.5-6-6-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span>Lo último de @sonrie_mexico</span>
+              </div>
             </div>
           </div>
 
@@ -425,9 +457,19 @@
           <p class="sm-script-line"><em class="sm-script sm-script--rosa" data-reveal>sonriendo</em></p>
 
           <div class="sm-intro-grid">
-            <figure class="sm-media sm-intro-media" data-clip>
-              <img src="./assets/img/sonriejuntos.webp" alt="Jóvenes voluntarios de Sonríe México con camionetas llenas de donaciones en Cortazar, Guanajuato" class="sm-par" width="1280" height="960">
-              <figcaption class="sm-cap">Colecta de ropa · Cortazar, Gto.</figcaption>
+            <figure class="sm-media sm-intro-media sm-carr" data-clip id="introCarr" aria-roledescription="carrusel" aria-label="Fotos y videos de Sonríe">
+              <div class="sm-carr-caja">
+                <img class="sm-carr-s -on" src="./assets/img/sonriejuntos.webp" alt="Jóvenes voluntarios de Sonríe México con camionetas llenas de donaciones en Cortazar, Guanajuato" width="1280" height="960" data-cap="Colecta de ropa · Cortazar, Gto.">
+                <video class="sm-carr-s" muted playsinline loop preload="none" data-poster="./assets/video/perritos.webp" data-src="./assets/video/perritos.mp4" data-cap="Perritos de la calle · Diciembre" aria-label="Perrito de la calle comiendo las croquetas que le llevó Sonríe"></video>
+                <img class="sm-carr-s" data-src="./assets/img/arboles-atardecer.webp" alt="Voluntarios de Sonríe al atardecer después de plantar árboles" width="1280" height="720" data-cap="Un árbol, un cambio · Jul 2025">
+                <img class="sm-carr-s" data-src="./assets/img/sonriet.webp" alt="La banda de Sonríe frente a la camioneta después de una entrega" width="1280" height="960" data-cap="La banda completa · 2024">
+                <video class="sm-carr-s" muted playsinline loop preload="none" data-poster="./assets/video/equipo-atardecer.webp" data-src="./assets/video/equipo-atardecer.mp4" data-cap="Salida de los perritos · Diciembre" aria-label="El equipo de Sonríe al atardecer dando de comer a perritos de la calle"></video>
+                <img class="sm-carr-s" data-src="./assets/img/arboles-pala.webp" alt="Voluntarios plantando un árbol con pala" width="1000" height="750" data-cap="Reforestando · Jul 2025">
+                <div class="sm-carr-barras" role="tablist" aria-label="Elegir foto">
+                  <button role="tab" aria-label="Foto 1"><i></i></button><button role="tab" aria-label="Video 2"><i></i></button><button role="tab" aria-label="Foto 3"><i></i></button><button role="tab" aria-label="Foto 4"><i></i></button><button role="tab" aria-label="Video 5"><i></i></button><button role="tab" aria-label="Foto 6"><i></i></button>
+                </div>
+              </div>
+              <figcaption class="sm-cap" id="introCap" aria-live="polite">Colecta de ropa · Cortazar, Gto.</figcaption>
             </figure>
             <div class="sm-intro-copy">
               <p data-reveal>
@@ -1018,5 +1060,6 @@
     <!--=============== JS ===============-->
     <script src="assets/js/main.js?v=2" defer></script>
     <script src="assets/js/animaciones.js" defer></script>
+    <script src="assets/js/carrusel.js?v=1" defer></script>
   </body>
 </html>

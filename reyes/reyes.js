@@ -196,9 +196,10 @@
       for (let capaL = 0; capaL < 2; capaL++) {
         ctx.save();
         ctx.lineCap = "round";
-        ctx.strokeStyle = capaL ? "rgba(244,248,255,.95)" : "rgba(139,194,235,.35)";
-        ctx.lineWidth = capaL ? 2.2 : 9;
-        if (!capaL) ctx.filter = "blur(4px)";
+        ctx.strokeStyle = capaL ? "rgba(244,248,255,.95)" : "rgba(139,194,235,.28)";
+        ctx.lineWidth = capaL ? 2.2 : 6;
+        ctx.shadowColor = "rgba(139,194,235,.9)";
+        ctx.shadowBlur = capaL ? 6 : 14;
         ctx.beginPath();
         for (let k = 0; k <= pasos; k++) {
           const q = camino((k / pasos) * uFin);
@@ -287,7 +288,7 @@
   // título palabra por palabra
   $$("#titulo .palabra").forEach((p, i) => {
     if (quieto) return p.classList.add("-vis");
-    setTimeout(() => p.classList.add("-vis"), 150 + i * 130);
+    setTimeout(() => p.classList.add("-vis"), 40 + i * 85);
   });
 
   new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(hero);
@@ -407,6 +408,7 @@
     $$(".jug", cont).forEach((el) => {
       const c = caja[el.dataset.id] || 0;
       el.classList.toggle("-si", c > 0);
+      el.setAttribute("aria-pressed", String(c > 0));
       $(".jug-x", el).textContent = c > 1 ? `×${c}` : "";
     });
     const cosas = JUGUETES.filter((j) => caja[j.id]);
@@ -436,7 +438,7 @@
       bt.href = "#miCaja";
     } else {
       $("#barraTxt").innerHTML = "Encierra un juguete<small>para un niño de Cortazar</small>";
-      bt.textContent = "Encerrar";
+      bt.textContent = "Ver juguetes";
       bt.href = "#arma";
     }
     guardar();
@@ -576,6 +578,13 @@
   $$("[data-wa]").forEach((a) => {
     a.href = wa(a.dataset.wa);
     a.addEventListener("click", () => evento("reyes_whatsapp_otro", { texto: a.dataset.wa.slice(0, 40) }));
+  });
+
+  /* ═════════════ MANDAR AL GRUPO DE WHATSAPP ═════════════ */
+  const TEXTO_GRUPO = "¿Alguien tiene juguetes que ya no usen en su casa? En Sonríe los juntamos para los niños de las comunidades de Cortazar para el 6 de enero 🎁 " + URL_PAGINA;
+  $$("[data-grupo]").forEach((a) => {
+    a.href = `https://wa.me/?text=${encodeURIComponent(TEXTO_GRUPO)}`;
+    a.addEventListener("click", () => evento("reyes_grupo"));
   });
 
   /* ═════════════ COMPARTIR ═════════════ */

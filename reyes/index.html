@@ -2,12 +2,19 @@
 <html lang="es-MX">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FWBRHL4EK0"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-FWBRHL4EK0', { send_page_view: location.hostname !== 'localhost' });
+    // Analytics se carga después de que la página ya se ve (no le quita velocidad)
+    addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-FWBRHL4EK0';
+        document.head.appendChild(s);
+      }, 1200);
+    });
   </script>
 
   <meta charset="UTF-8">
@@ -29,15 +36,16 @@
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="shortcut icon" href="/assets/img/sonrieicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/sonriecarita.png">
+  <link rel="icon" href="/assets/img/reyes/icono-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/reyes/icono-180.png">
   <meta name="format-detection" content="telephone=no">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Caveat:wght@700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/assets/img/reyes/cielo.webp">
-  <link rel="stylesheet" href="/reyes/reyes.css">
+  <link rel="preload" as="image" href="/assets/img/reyes/cielo.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/img/reyes/duna.webp">
+  <link rel="stylesheet" href="/reyes/reyes.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -60,7 +68,7 @@
 
 <!-- ═══════════════ PORTADA ═══════════════ -->
 <header class="top">
-  <a class="top-logo" href="/" aria-label="Ir al inicio de Sonríe México"><img src="/assets/img/sonriepng.png" alt="Sonríe" width="120" height="30"></a>
+  <a class="top-logo" href="/" aria-label="Ir al inicio de Sonríe México"><img src="/assets/img/reyes/logo.webp" alt="Sonríe" width="115" height="26"></a>
   <div class="top-acc">
     <button class="top-btn" data-compartir aria-label="Compartir esta página">
       <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 3 7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -155,7 +163,7 @@
           <ul class="carta-lista" id="lista"></ul>
           <label class="carta-nombre">
             <span>Atentamente,</span>
-            <input id="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="tu nombre (si quieres)">
+            <input id="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="tu nombre">
           </label>
         </div>
         <div class="carta-btns">
@@ -245,7 +253,8 @@
     <h2 class="h2" data-r>Siempre hay una tía con juguetes guardados</h2>
     <p data-r>Pásala al grupo de la familia.</p>
     <div class="comparte-btns">
-      <button class="btn" data-compartir type="button">Compartir</button>
+      <a class="btn -wa" data-grupo href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Mandar al grupo</a>
+      <button class="btn -borde" data-compartir type="button">Otra app</button>
     </div>
     <div class="caravana" aria-hidden="true">
       <img src="/assets/img/reyes/rey-m.webp" alt="" loading="lazy">
@@ -297,7 +306,7 @@
   <div class="barra-in">
     <div class="barra-caja" id="barraCaja"><img src="/assets/img/reyes/huacal-frente.webp" alt=""><b id="barraNum">0</b></div>
     <div class="barra-txt" id="barraTxt">Dona un juguete<small>para un niño de Cortazar</small></div>
-    <a class="btn" id="barraBtn" href="#arma">Encerrar</a>
+    <a class="btn" id="barraBtn" href="#arma">Ver juguetes</a>
   </div>
 </div>
 
@@ -307,12 +316,12 @@
     <div class="gracias-reyes"><img src="/assets/img/reyes/rey-m.webp" alt=""><img src="/assets/img/reyes/rey-g.webp" alt=""><img src="/assets/img/reyes/rey-b.webp" alt=""></div>
     <h3 id="gTit">¡Gracias, Rey Mago!</h3>
     <p id="gTxt">Ahorita te contestamos.</p>
-    <button class="btn -ancho" data-compartir type="button">Pásala para que otro se anime</button>
+    <a class="btn -wa -ancho" data-grupo href="#" target="_blank" rel="noopener">Pásala a tu grupo</a>
     <button class="lnk -oscuro" id="gCerrar" type="button">cerrar</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="/reyes/reyes.js" defer></script>
+<script src="/reyes/reyes.js?v=4" defer></script>
 </body>
 </html>

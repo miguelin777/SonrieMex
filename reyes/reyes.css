@@ -35,6 +35,7 @@ body {
   font: 400 1.0625rem/1.55 var(--f-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
   padding-bottom: var(--barra-h);
 }
 img { display: block; max-width: 100%; }
@@ -117,7 +118,7 @@ h1, h2, h3 { margin: 0; }
   justify-content: space-between;
   padding: 14px var(--pad);
 }
-.top-logo img { height: 30px; width: auto; filter: drop-shadow(0 1px 6px rgba(0,0,0,.25)); }
+.top-logo img { height: 26px; width: auto; filter: drop-shadow(0 1px 6px rgba(0,0,0,.25)); }
 .top-acc { display: flex; gap: 8px; }
 .top-btn {
   display: inline-flex;
@@ -299,7 +300,7 @@ h1, h2, h3 { margin: 0; }
 [data-r].vis { opacity: 1; transform: none; }
 
 /* ═══════════════ ZAPATITO (escena fija) ═══════════════ */
-.zapato { position: relative; height: 240vh; background: #081a2b; color: var(--papel-noche); --p: 0; }
+.zapato { position: relative; height: 210vh; background: #081a2b; color: var(--papel-noche); --p: 0; }
 .zapato-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .zapato-luz {
   position: absolute; inset: -10% -20% 0;
@@ -591,7 +592,8 @@ h1, h2, h3 { margin: 0; }
 .comparte { text-align: center; overflow: hidden; }
 .comparte .h2 { margin-inline: auto; max-width: 14ch; }
 .comparte p { margin-inline: auto; max-width: 32ch; }
-.comparte-btns { display: grid; gap: 10px; max-width: 380px; margin: 1.6rem auto 0; }
+.comparte-btns { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; max-width: 420px; margin: 1.6rem auto 0; }
+.comparte-btns .btn { padding: 0 1rem; }
 .caravana { position: relative; height: 70px; margin-top: 2.4rem; }
 .caravana img { position: absolute; bottom: 0; height: 62px; width: auto; animation: caravana 26s linear infinite; filter: drop-shadow(0 3px 3px rgba(0,0,0,.18)); }
 .caravana img:nth-child(2) { animation-delay: -1.6s; }

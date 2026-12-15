@@ -754,3 +754,6 @@ h1, h2, h3 { margin: 0; }
 .lnk.-oscuro { color: var(--suave); margin: 6px auto 0; display: block; }
 .tarjeta .da + p { margin-top: 12px; }
 @keyframes brinca { 30% { transform: scale(1.14, .88); } 60% { transform: scale(.95, 1.05); } }
+
+/* la pastilla va dentro del H1 (SEO) pero se ve igual */
+.hero h1 .pastilla { display: table; letter-spacing: normal; text-shadow: none; line-height: 1; }

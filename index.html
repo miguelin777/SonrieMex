@@ -906,6 +906,52 @@
 
     </div><!-- /zona-nueva -->
 
+    <!-- ════ Aviso de la colecta de Reyes (se quita solo el 6 de enero de 2027) ════ -->
+    <div class="aviso-reyes" id="avisoReyes" hidden>
+      <a href="/reyes/" class="aviso-reyes-liga">
+        <img src="./assets/img/reyes/rey-b.webp" alt="" width="34" height="44">
+        <span class="aviso-reyes-txt"><b>Colecta de Reyes</b><span>Dona un juguete hasta el 5 de enero</span></span>
+        <span class="aviso-reyes-flecha" aria-hidden="true">→</span>
+      </a>
+      <button class="aviso-reyes-x" type="button" aria-label="Cerrar aviso">×</button>
+    </div>
+    <style>
+      .aviso-reyes{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:4px;
+        transform:translate(-50%,140%);transition:transform .7s cubic-bezier(.19,1,.22,1);max-width:calc(100% - 24px)}
+      .aviso-reyes[hidden]{display:none}
+      .aviso-reyes.-vis{transform:translate(-50%,0)}
+      .aviso-reyes-liga{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:999px;background:#0c2453;color:#f2ede3;text-decoration:none;
+        box-shadow:0 14px 34px -10px rgba(6,18,45,.55),inset 0 0 0 1px rgba(139,194,235,.25);font-family:"Instrument Sans",system-ui,sans-serif}
+      .aviso-reyes-liga img{width:34px;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+      .aviso-reyes-txt{display:flex;flex-direction:column;line-height:1.15}
+      .aviso-reyes-txt b{font:800 1rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.01em}
+      .aviso-reyes-txt span{font-size:.8rem;color:rgba(242,237,227,.75)}
+      .aviso-reyes-flecha{font-size:1.2rem;color:#8bc2eb;transition:transform .4s}
+      .aviso-reyes-liga:hover .aviso-reyes-flecha{transform:translateX(4px)}
+      .aviso-reyes-x{width:34px;height:34px;flex:none;border-radius:50%;border:0;background:rgba(12,36,83,.85);color:#f2ede3;font-size:1.2rem;line-height:1;cursor:pointer}
+      @media (max-width:560px){.aviso-reyes{left:12px;right:64px;transform:translateY(140%)}.aviso-reyes.-vis{transform:none}.aviso-reyes-liga{flex:1;min-width:0}.aviso-reyes-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+      @media (prefers-reduced-motion:reduce){.aviso-reyes{transition:none}}
+    </style>
+    <script>
+      (function () {
+        var fin = new Date("2027-01-06T12:00:00-06:00");
+        var el = document.getElementById("avisoReyes");
+        var cerrado = false;
+        try { cerrado = sessionStorage.getItem("aviso-reyes-cerrado") === "1"; } catch (e) {}
+        if (!el || cerrado || new Date() > fin) return;
+        el.hidden = false;
+        setTimeout(function () { el.classList.add("-vis"); }, 1200);
+        el.querySelector(".aviso-reyes-x").addEventListener("click", function () {
+          el.classList.remove("-vis");
+          setTimeout(function () { el.hidden = true; }, 700);
+          try { sessionStorage.setItem("aviso-reyes-cerrado", "1"); } catch (e) {}
+        });
+        el.querySelector(".aviso-reyes-liga").addEventListener("click", function () {
+          try { window.gtag && gtag("event", "aviso_reyes_home"); } catch (e) {}
+        });
+      })();
+    </script>
+
     <!-- Cursor personalizado (solo escritorio, lo activa animaciones.js) -->
     <div class="sm-cursor" id="cursor" aria-hidden="true"><span id="cursorText"></span></div>
 
